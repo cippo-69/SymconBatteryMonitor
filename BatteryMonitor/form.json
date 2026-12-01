@@ -67,7 +67,8 @@
         {
             "type": "ExpansionPanel", "caption": "Visualisierung",
             "items": [
-                { "type": "CheckBox", "name": "HtmlOnlyProblems", "caption": "In der Übersicht nur auffällige Geräte anzeigen" }
+                { "type": "CheckBox", "name": "HtmlOnlyProblems", "caption": "In der Übersicht nur auffällige Geräte anzeigen" },
+                { "type": "CheckBox", "name": "HtmlHeading", "caption": "Überschrift im HTML anzeigen (für Kacheln mit ausgeblendetem Titel)" }
             ]
         }
     ],

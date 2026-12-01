@@ -39,6 +39,7 @@ class BatteryMonitor extends IPSModule
         $this->RegisterPropertyBoolean('SummaryEnabled', false);
         $this->RegisterPropertyString('SummaryTime', '{"hour":8,"minute":0,"second":0}');
         $this->RegisterPropertyBoolean('HtmlOnlyProblems', false);
+        $this->RegisterPropertyBoolean('HtmlHeading', true); // Überschrift im HTML (Symcon-Kacheltitel ausgeblendet)
 
         // Meldestruktur: Gruppen mit eigener Übersicht und eigenen Meldezielen
         $this->RegisterPropertyString('Groups', '[]');
@@ -606,19 +607,19 @@ class BatteryMonitor extends IPSModule
         $names = array_map(fn ($d) => $this->DeviceLine($d), array_filter($reportable, fn ($d) => $d['status'] === 'critical'));
         $this->SetValue('CriticalList', count($names) ? implode("\n", $names) : 'Keine');
 
-        $this->SetValue('Overview', $this->BuildHtml($devices));
+        $this->SetValue('Overview', $this->BuildHtml($devices, 'Batterieübersicht'));
 
         foreach ($this->GetGroups() as $g) {
             if (!$g['visualize'] || @$this->GetIDForIdent($g['ident']) === false) {
                 continue;
             }
             $members = array_filter($devices, fn ($d) => in_array($g['name'], $d['groups'], true));
-            $this->SetValue($g['ident'], $this->BuildHtml($members));
+            $this->SetValue($g['ident'], $this->BuildHtml($members, 'Batterieübersicht ' . $g['name']));
             $this->SetValue($g['alarmIdent'], count(array_filter($members, fn ($d) => $d['status'] === 'critical')) > 0);
         }
     }
 
-    private function BuildHtml(array $devices): string
+    private function BuildHtml(array $devices, string $title = ''): string
     {
         $counts = array_count_values(array_column($devices, 'status'));
         $critical = $counts['critical'] ?? 0;
@@ -642,10 +643,12 @@ class BatteryMonitor extends IPSModule
             . '.st-critical{background:' . $c['alarm'] . ';color:' . $c['on'] . '}.st-low{background:' . $c['warn'] . ';color:' . $c['on'] . '}'
             . '.st-stale,.st-unknown{background:' . $c['muted'] . ';color:' . $c['on'] . '}.st-ok{background:' . $c['accent'] . ';color:' . $c['on'] . '}'
             . '.batm-sum{margin:0 0 8px 0;font-size:14px}'
+            . '.batm-h{margin:0 0 6px 0;font-family:"Coolvetica","Poppins",Arial,sans-serif;font-size:18px;font-weight:700;line-height:1.2}'
             . '@media (max-width:600px){.batm .hide-s{display:none}}'
             . '</style>';
 
-        $html = $css . '<div class="batm-sum">' . count($devices) . ' Geräte · '
+        $head = $title !== '' && $this->ReadPropertyBoolean('HtmlHeading') ? '<div class="batm-h">' . $h($title) . '</div>' : '';
+        $html = $css . $head . '<div class="batm-sum">' . count($devices) . ' Geräte · '
             . '<b>' . $critical . '</b> gemeldet · ' . $low . ' unter ' . $threshold . ' % · Stand ' . date('d.m.Y H:i') . '</div>';
         $html .= '<table class="batm"><tr><th>Gerät</th><th>Batterie</th><th class="hide-s">Letzte Meldung</th><th class="hide-s">Unter Schwelle seit</th><th>Status</th></tr>';
 
