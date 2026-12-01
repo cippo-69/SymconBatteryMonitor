@@ -631,7 +631,7 @@ class BatteryMonitor extends IPSModule
         $c = $this->DesignColors();
         $bar = $this->DesignColors(true); // Balken: Farben des Dark Mode, auf hellem und dunklem Grund gut sichtbar
         $css = '<style>'
-            . '.batm{width:100%;border-collapse:collapse;font-size:14px;color:inherit}'
+            . '.batm,.batm-h,.batm-sum{font-family:"Poppins",Arial,sans-serif}.batm{width:100%;border-collapse:collapse;font-size:14px;color:inherit}'
             . '.batm th{text-align:left;font-weight:600;padding:6px 8px;border-bottom:1px solid rgba(128,128,128,.4)}'
             . '.batm td{padding:5px 8px;border-bottom:1px solid rgba(128,128,128,.15);vertical-align:middle}'
             . '.batm .loc{opacity:.6;font-size:12px}'
@@ -643,7 +643,7 @@ class BatteryMonitor extends IPSModule
             . '.st-critical{background:' . $c['alarm'] . ';color:' . $c['on'] . '}.st-low{background:' . $c['warn'] . ';color:' . $c['on'] . '}'
             . '.st-stale,.st-unknown{background:' . $c['muted'] . ';color:' . $c['on'] . '}.st-ok{background:' . $c['accent'] . ';color:' . $c['on'] . '}'
             . '.batm-sum{margin:0 0 8px 0;font-size:14px}'
-            . '.batm-h{margin:0 0 6px 0;font-family:"Coolvetica","Poppins",Arial,sans-serif;font-size:18px;font-weight:700;line-height:1.2}'
+            . '.batm-h{margin:0 0 6px 0;font-size:18px;font-weight:400;line-height:1.2}'
             . '@media (max-width:600px){.batm .hide-s{display:none}}'
             . '</style>';
 
